@@ -26,3 +26,17 @@ Add the following line to your dependencies section in your build.gradle, again 
 ```
 implementation fg.deobf('io.github.itskillerluc:DucLib-1.19.3:YOUR_VERSION_HERE')
 ```
+
+### Adding the dependency to your mods.toml
+
+Finally I strongly recommend, although technically not required, to add DucLib as a dependency in your mods.toml, this makes sure that the player actually has DucLib installed when using your mod.
+
+Add the following to your mods.toml file:
+```
+[[dependencies.ark_reseeded]]
+    modId="duclib"
+    mandatory=true
+    versionRange="[1.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+```
