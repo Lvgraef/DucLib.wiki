@@ -8,6 +8,18 @@ There are basically three types of models in DucLib. First of all we have the no
 
 The second type of model is the `AnimatableDucModel`. You should use this model when you want to add a model with keyframe animations. When using this you can only animate livingEntities due to how the Keyframe animations work. If you use this you will have to use the `AnimatableDucRenderer`. You can also store this type of model inside of a public static final field, with this type of model it would be easier, because you don't have to implement any methods, although the convention is still to just create a seperate class extending `AnimatableDucModel`. When using an AnimatableDucModel, you can override `AnimatableDucModel#excludeAnimations` to exclude a specific animation from the default registration. This can be used when you for example want to have an animation which has a speed that changes based on some variable. you then register it yourself in the `AnimatableDucModel#SetupAnim` method, always call super here, and call it on the first line! (unless you want to do some jank shit but then it's not my problem if it breaks).
 
+The last type of model doesn't have it's own class. If you want to use a model with vanilla type animations, like a new type of zombie with regular leg swing movement, you can just use a regular model class. You just have to use `BaseDucModel#getLakeDefinition` when registering the layers! you can use all the vanilla renderers with this, because you are just using a vanilla model. you could use this if you have no animations too, just leave the setupAnim method empty in that case.
+
+## How to define the model.
+
+There are 2 ways to define the model. You can do it with a json file (either geckolib or bedrock json format). Or you could just use the java method, which I don't know why you would want to do so except for when you only want the json animations but not the json models.
+
+If you want to use the java method it is the exact same as any other java entity.
+
+The json way is slightly different, you will have to register the layer in the `RegisterLayerDefinitions` event and then use `BaseDucModel.getLakeDefinition` as the supplier. You put the resourceLocation of the model file as the parameter for this method!
+
+## Replacing an existing model.
+
 
 
 
