@@ -12,9 +12,9 @@ DucLib is a library mod that you can use to add models and animations into the g
 
 A: Please create an issue on github with the logs and a description so I can reproduce it.
 
-_**Q: Isn't this just a copy of Geckolib?**_
+**_Q: Will there be a fabric port?_**
 
-A: If you really want to think of it as that, go ahead. But it is different in quite a few ways. First of all DucLib only supports entity models and animations, this makes it A LOT more lightweight. Second of all DucLib is way easier to use. Unlike Geckolib where you have a central animation loop, DucLib animations can be controlled from pretty much anywhere. Finally DucLib also allows you to replace existing models, which afaik geckolib doesn't allow.
+A: I don’t know yet, maybe in the future, it’s not hard no and also not a hard yes.
 
 _**Q: How do I use DucLib?**_
 
