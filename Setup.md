@@ -40,3 +40,15 @@ Add the following to your mods.toml file:
     ordering="NONE"
     side="BOTH"
 ```
+### Mixins
+
+If your project is using mixins you might have to add a few lines to make sure the mixins don't get confused.
+
+Add the following to the runs section inside the minecraft section of your build.gradle file:
+
+```
+property 'mixin.env.remapRefMap', 'true'
+property 'mixin.env.refMapRemappingFile',"${buildDir}/createSrgToMcp/output.srg"
+```
+
+You have now succesfully set up DucLib!! Congratulations 🎉🎉 
