@@ -33,7 +33,7 @@ Finally I strongly recommend, although technically not required, to add DucLib a
 
 Add the following to your mods.toml file:
 ```
-[[dependencies.ark_reseeded]]
+[[dependencies.modid]]
     modId="duclib"
     mandatory=true
     versionRange="[1.0.0,)"
