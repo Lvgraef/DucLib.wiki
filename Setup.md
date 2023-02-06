@@ -4,6 +4,8 @@ How to setup DucLib.
 
 ## Installation
 
+### Adding the maven repo
+
 Using DucLib is pretty straight forward.
 First of all you will want to add the maven repository to your build.gradle file.
 
@@ -14,3 +16,13 @@ maven {
 }
 ```
 The maven is hosted by a friend of mine! [Matyrobbrt](https://matyrobbrt.com/), go check him out.
+
+### Adding the dependency
+
+You will also have to add DucLib to your dependencies.
+
+Add the following line to your dependencies section in your build.gradle, again making sure it isn't inside of your buildscript.
+
+```
+implementation fg.deobf('io.github.itskillerluc:DucLib-1.19.3:YOUR_VERSION_HERE')
+```
