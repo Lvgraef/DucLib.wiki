@@ -4,9 +4,15 @@ The main purpose of DucLib is to make it easier to add models and animations int
 
 ## Types of models
 
+### BaseDucModel
+
 There are basically three types of models in DucLib. First of all we have the non animatable model, this extends model directly and thus can be used for all types of entities including non living entities such as boats and other types of models. The class for this is `BaseDucModel`, if you use this you should probably use the DucRenderer, although you could also use other vanilla renderers. Although you could store an anonymous implementation in a public static final field in some centralized model class, it is probably better to create a seperate class for it just for readability. This is just preference though.
 
+### AnimatableDucModel
+
 The second type of model is the `AnimatableDucModel`. You should use this model when you want to add a model with keyframe animations. When using this you can only animate livingEntities due to how the Keyframe animations work. If you use this you will have to use the `AnimatableDucRenderer`. You can also store this type of model inside of a public static final field, with this type of model it would be easier, because you don't have to implement any methods, although the convention is still to just create a seperate class extending `AnimatableDucModel`. When using an AnimatableDucModel, you can override `AnimatableDucModel#excludeAnimations` to exclude a specific animation from the default registration. This can be used when you for example want to have an animation which has a speed that changes based on some variable. you then register it yourself in the `AnimatableDucModel#SetupAnim` method, always call super here, and call it on the first line! (unless you want to do some jank shit but then it's not my problem if it breaks).
+
+### Vanilla Model
 
 The last type of model doesn't have it's own class. If you want to use a model with vanilla type animations, like a new type of zombie with regular leg swing movement, you can just use a regular model class. You just have to use `BaseDucModel#getLakeDefinition` when registering the layers! you can use all the vanilla renderers with this, because you are just using a vanilla model. you could use this if you have no animations too, just leave the setupAnim method empty in that case.
 
@@ -38,7 +44,11 @@ DucLib also provides some renderers to make your life a little bit easier.
 
 ## Type of renderers.
 
+### AnimatableDucRenderer
+
 DucLib has two renderers. First of all we have the `AnimatableDucRenderer`. As of right now it doesn't really do a lot, and you could easily use DucLib without ever touching it, HOWEVER I still do recommend using it for animated models, simply because of changes in the future, I don't know what and if anything will change, but there is a pretty good chance that it will have a use in the future and it would be a pain to change all the renderers when that happens.
+
+### DucRenderer
 
 The second one does actually have a use. It is the `DucRenderer`. What it does is it gives a easy default implementation for entities. Pretty much every vanilla renderer is really specific. The DucLib one can be used with all BaseDucModels! This means that are non living entities, but don't require fancy rendering, you can just use this renderer, and it'll render al the model's cubes!
 
@@ -47,6 +57,18 @@ The second one does actually have a use. It is the `DucRenderer`. What it does i
 Registering the renderers works the same as with any other renderer, you just register it inside of your `FMLClientSetupEvent`.
 
 # Animations
+
+One of the main appeals to DucLib is how easy it is to add cool animations. This is how you add them!
+
+## Types of animations.
+
+### Json Animations
+
+There are two types of animations. First of all there is a way to add animations thru only code, you could technically make dynamic animations with this if you would want this. What you have to do for animations thru java code, is make your entity implement Animatable. Then implement the methods as follows:
+- for `Animatable#getModelLocation` return null.
+- for `Animatable#getAnimation` return a DucAnimation created thru DucAnimation.createWithJava.
+- for `Animatable#getAnimations` return a lazy defined as: Lazy.of(() -> YOUR_MODEL_CLASS.createStateMap(getAnimation()));
+- for `Animatable#getAnimationState` return getAnimations().get().get(animation); with any pre/suffixes to get the keys.
 
 
 
