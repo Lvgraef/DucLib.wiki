@@ -18,6 +18,8 @@ If you want to use the java method it is the exact same as any other java entity
 
 The json way is slightly different, you will have to register the layer in the `RegisterLayerDefinitions` event and then use `BaseDucModel.getLakeDefinition` as the supplier. You put the resourceLocation of the model file as the parameter for this method!
 
+You have to put the models in resources/assets/modid/duclings/models.
+
 ## Replacing an existing model.
 
 DucLib provides a way to replace existing models, from other mods and from vanilla.
@@ -28,7 +30,23 @@ As of 6-2-2023 this feature DOES NOT WORK YET. If you will try to use it YOU WIL
 
 It is possible to replace models, All you have to do is add the model file with the matching name of the entity you want to replace the model of, to the correct namespace. e.g. if I want to replace the creeper I would add a creeper.json file to the minecraft/duclings/models folder.
 
-There are a few limitations to this however. You have to make sure that all bones that get defined in the class (most of them are used for animations but the ones that are not used also have to be defined), are present inside of your json model. If this is not the case you will get a NoSuchElementException saying
+There are a few limitations to this however. You have to make sure that all bones that get defined in the class (most of them are used for animations but the ones that are not used also have to be defined), are present inside of your json model. If this is not the case you will get a NoSuchElementException saying "Can't find part [partname]"
+
+# Renderers
+
+DucLib also provides some renderers to make your life a little bit easier.
+
+## Type of renderers.
+
+DucLib has two renderers. First of all we have the `AnimatableDucRenderer`. As of right now it doesn't really do a lot, and you could easily use DucLib without ever touching it, HOWEVER I still do recommend using it for animated models, simply because of changes in the future, I don't know what and if anything will change, but there is a pretty good chance that it will have a use in the future and it would be a pain to change all the renderers when that happens.
+
+The second one does actually have a use. It is the `DucRenderer`. What it does is it gives a easy default implementation for entities. Pretty much every vanilla renderer is really specific. The DucLib one can be used with all BaseDucModels! This means that are non living entities, but don't require fancy rendering, you can just use this renderer, and it'll render al the model's cubes!
+
+## Registering the renderers.
+
+Registering the renderers works the same as with any other renderer, you just register it inside of your `FMLClientSetupEvent`.
+
+# Animations
 
 
 
