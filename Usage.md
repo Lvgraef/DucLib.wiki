@@ -62,7 +62,7 @@ One of the main appeals to DucLib is how easy it is to add cool animations. This
 
 ## Types of animations.
 
-### Json Animations
+### Java Animations
 
 There are two types of animations. First of all there is a way to add animations thru only code, you could technically make dynamic animations with this if you would want this. What you have to do for animations thru java code, is make your entity implement Animatable. Then implement the methods as follows:
 - for `Animatable#getModelLocation` return null.
@@ -70,6 +70,14 @@ There are two types of animations. First of all there is a way to add animations
 - for `Animatable#getAnimations` return a lazy defined as: Lazy.of(() -> YOUR_MODEL_CLASS.createStateMap(getAnimation()));
 - for `Animatable#getAnimationState` return getAnimations().get().get(animation); with any pre/suffixes to get the keys.
 
+### Json Animations
 
+For the json animations its really similar. You will also want to implement Animatable inside of your entity and the implement the methods as follows:
+- for `Animatable#getModelLocation` return the resourcelocation of your model.
+- for `Animatable#getAnimation` return a DucAnimation created thru DucAnimation.create(ANIMATIONLOCATION)
+- for `Animatable#getAnimations` return a lazy defined as: Lazy.of(() -> YOUR_MODEL_CLASS.createStateMap(getAnimation()));
+- for `Animatable#getAnimationState` return getAnimations().get().get("animation.ENTITYKEY." + animation); most of the time. Unless you always use a different suffix/prefix. in that case modify the method so it gets that from only the animation.
+
+Then finally you add your animation file to `resources/assets/modid/duclings/animations` as ANIMATIONLOCATION.animation.json
 
 
