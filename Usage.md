@@ -30,10 +30,6 @@ You have to put the models in resources/assets/modid/duclings/models.
 
 DucLib provides a way to replace existing models, from other mods and from vanilla.
 
-**WARNING: THIS FEATURE IS STILL VERY W.I.P. SO EXPECT BUGS.**
-
-As of 6-2-2023 this feature DOES NOT WORK YET. If you will try to use it YOU WILL crash the game... this wiki entry is purely here so I don't have to create it in the future.
-
 It is possible to replace models, All you have to do is add the model file with the matching name of the entity you want to replace the model of, to the correct namespace. e.g. if I want to replace the creeper I would add a creeper.json file to the minecraft/duclings/models folder.
 
 There are a few limitations to this however. You have to make sure that all bones that get defined in the class (most of them are used for animations but the ones that are not used also have to be defined), are present inside of your json model. If this is not the case you will get a NoSuchElementException saying "Can't find part [partname]"
