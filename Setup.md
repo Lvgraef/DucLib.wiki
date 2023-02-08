@@ -24,7 +24,7 @@ You will also have to add DucLib to your dependencies.
 Add the following line to your dependencies section in your build.gradle, again making sure it isn't inside of your buildscript.
 
 ```
-implementation fg.deobf('io.github.itskillerluc:DucLib-1.19.3:YOUR_VERSION_HERE')
+implementation fg.deobf("io.github.itskillerluc.duclib:duclib-1.19.3:VERSION_HERE")
 ```
 
 ### Adding the dependency to your mods.toml
