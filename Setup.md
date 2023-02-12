@@ -36,7 +36,7 @@ Add the following to your mods.toml file:
 [[dependencies.modid]]
     modId="duclib"
     mandatory=true
-    versionRange="[1.0.0,)"
+    versionRange="[1.0,)"
     ordering="NONE"
     side="BOTH"
 ```
