@@ -27,6 +27,15 @@ Add the following line to your dependencies section in your build.gradle, again 
 implementation fg.deobf("io.github.itskillerluc.duclib:duclib-1.19.3:VERSION_HERE")
 ```
 
+**IMPORTANT**
+Due to some weird bug with forgegradle you will have to do it a bit differently if you use mojmaps (parchment also falls under this), if you want to have sources (highly recommended).
+
+```
+compileOnly "io.github.itskillerluc.duclib:duclib-1.19.3:1.0"
+runtimeOnly fg.deobf("io.github.itskillerluc.duclib:duclib-1.19.3:1.0")
+```
+using this instead should fix it. This page will be updated if anything changes. If you use yarn you'll just be out of luck for the sources, just do it the normal way I guess. sorry!
+
 ### Adding the dependency to your mods.toml
 
 Finally I strongly recommend, although technically not required, to add DucLib as a dependency in your mods.toml, this makes sure that the player actually has DucLib installed when using your mod.
