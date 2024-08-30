@@ -76,4 +76,34 @@ For the json animations its really similar. You will also want to implement Anim
 
 Then finally you add your animation file to `resources/assets/modid/duclings/animations` as ANIMATIONLOCATION.animation.json
 
+## Advanced animations (limited)
+
+Duclib supports basic "advanced" animations. It supports periodic functions in animations in the following format: math.sin(q.anim_time*120)*2.5
+Duclib automatically makes this work for regular animations, for walking animations you will need to update the time the animation is playing for depending on how fast it is walking and where the legs are. To do this you will need to use the animation states (these wont be used by duclib automatically because you should have excluded them).
+You can then add the following method to your model:
+`private void synchronizeDummyState(_**EntityClass **_pEntity, float limbSwing, float maxAnimationSpeed, String animation) {
+        pEntity.getAnimationState(animation).ifPresent(state -> {
+            state.start(pEntity.tickCount);
+            state.accumulatedTime = (long) (getElapsedSeconds(pEntity.getAnimation().getAnimations().get("animation.**_entity_**." + animation).animation(), (long) (limbSwing * 50.0F * maxAnimationSpeed)) * 1000L);
+        });
+    }`
+
+you can use this method to get the elapsed seconds:
+
+`private static float getElapsedSeconds(AnimationDefinition animationDefinition, long accumulatedTime) {
+        float f = (float)accumulatedTime / 1000.0F;
+        return animationDefinition.looping() ? f % animationDefinition.lengthInSeconds() : f;
+    }`
+
+then before you call the animateWalk method you call synchronizeDummyState (in setupAnim) and that should be it.
+
+## Playing the animations
+
+To play animations you can use the following methods:
+- `playAnimation` this starts the animation if it's not already playing.
+- `replayAnimation` this starts playing the animation from the beginning, even if its already playing.
+- `animateWhen` this only plays the animatioin when the condition is true, it stops the animation if it isn't true.
+- `stopAnimation` this stops playing the animation.
+
+**WARNING: MAKE SURE TO ONLY EVER PLAY ANIMATIONS CLIENT SIDE, OTHERWISE YOUR MOD WILL CRASH ON SERVERS.**
 
